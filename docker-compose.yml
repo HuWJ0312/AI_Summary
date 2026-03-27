@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  power-analysis-backend:
+    build: .
+    container_name: power-analysis-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./csv_folder:/app/csv_folder
+    environment:
+      - FLASK_ENV=production
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  power-analysis-frontend:
+    image: nginx:alpine
+    container_name: power-analysis-frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - power-analysis-backend
+    restart: unless-stopped
+
+  # Vue.js前端服务（可选）
+  power-analysis-vue:
+    build:
+      context: ./interface
+      dockerfile: Dockerfile.vue
+    container_name: power-analysis-vue
+    ports:
+      - "8081:8080"
+    depends_on:
+      - power-analysis-backend
+    restart: unless-stopped
+    environment:
+      - VUE_APP_API_URL=http://power-analysis-backend:5000

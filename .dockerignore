@@ -1,0 +1,70 @@
+# Docker忽略文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+
+# 开发文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+temp/
+tmp/
+
+# 文档和说明文件
+*.md
+!README.md
+docs/
+使用指南、录屏以及周报要求/
+
+# 测试文件
+test/
+tests/
+*_test.py
+test_*.py
+
+# 旧项目文件
+article_classification/
+article_ranking/
+correction/
+news_crawler/
+# 保留csv_folder以便示例数据可用
+test_csv/
+
+# 过程产生的代码
+*过程产生的代码*
+*中途产生的代码*
+*过程中产生的代码*
+
+# 其他不需要的文件
+*.docx
+*.mp4
+*.zip
